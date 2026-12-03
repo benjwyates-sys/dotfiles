@@ -28,6 +28,9 @@
   nix-homebrew = {
     enable = true;
     inherit user;
+    # This machine already had Homebrew installed outside of nix-homebrew.
+    # Migrate that install in place instead of uninstalling it.
+    autoMigrate = true;
   };
   homebrew = {
     enable = true;
