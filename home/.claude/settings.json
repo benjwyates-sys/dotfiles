@@ -3,5 +3,65 @@
   "statusLine": {
     "type": "command",
     "command": "input=$(cat); model=$(echo \"$input\" | jq -r '.model.display_name'); used=$(echo \"$input\" | jq -r '.context_window.used_percentage // empty'); if [ -n \"$used\" ]; then printf \"%s | ctx: %.0f%% used\" \"$model\" \"$used\"; else printf \"%s\" \"$model\"; fi"
-  }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm turbo:*)",
+      "Bash(git -C /Users/yates/Voyage show --stat HEAD)",
+      "Bash(git -C /Users/yates/Voyage show HEAD --name-only)",
+      "Bash(find /Users/yates/Voyage/apps/api/src -name *.ts)",
+      "Bash(git -C /Users/yates/Voyage ls-files apps/api/src/)",
+      "Bash(node -e \"const v = require\\(''/Users/yates/Voyage/apps/api/node_modules/typescript/package.json''\\).version; console.log\\(''api ts:'', v\\)\")",
+      "Bash(node -e \"const v = require\\(''/Users/yates/Voyage/node_modules/typescript/package.json''\\).version; console.log\\(''root ts:'', v\\)\")",
+      "Bash(node -e \"const v = require\\(''/Users/yates/Voyage/apps/web/node_modules/typescript/package.json''\\).version; console.log\\(''web ts:'', v\\)\")",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm run:*)",
+      "Bash(git add:*)",
+      "Bash(npx tsc:*)",
+      "Bash(ls /Users/yates/Voyage/apps/web/app/\\\\\\(dashboard\\\\\\)/itineraries/)",
+      "Bash(ls /Users/yates/Voyage/apps/web/app/\\\\\\(dashboard\\\\\\)/settings/)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm audit:*)"
+    ],
+    "additionalDirectories": [
+      "/Users/yates/Voyage/apps/web/app/(dashboard)/itineraries/[tripId]",
+      "/Users/yates/Voyage/apps/web/app/(dashboard)/clients"
+    ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true,
+    "posthog@claude-plugins-official": true,
+    "brag@brag": true,
+    "typesafe@typesafe-ai": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
+    },
+    "brag": {
+      "source": {
+        "source": "github",
+        "repo": "latent-spaces/brag"
+      }
+    },
+    "typesafe-ai": {
+      "source": {
+        "source": "github",
+        "repo": "typesafe-ai/skills"
+      }
+    }
+  },
+  "tui": "fullscreen"
 }
