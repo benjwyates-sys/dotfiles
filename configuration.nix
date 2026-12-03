@@ -36,10 +36,26 @@
     onActivation.extraFlags = [ "--force" ];
     brews = [
       "herdr"
+      # preserved from this machine's existing Homebrew leaves, so the
+      # "zap" cleanup above doesn't remove them on first rebuild
+      "ffmpeg"
+      "gh"
+      "gitleaks"
+      "jpeg"
+      "llama.cpp"
+      "node"
+      "pipx"
+      "postgresql@16"
+      "uv"
+      "watchman"
+      # ripgrep intentionally omitted: home.nix already provides it via Nix
     ];
     casks = [
       "wezterm"
       "claude-code"
+      "android-commandlinetools"
+      "android-studio"
+      "raspberry-pi-imager"
     ];
   };
 }
