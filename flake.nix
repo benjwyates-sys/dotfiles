@@ -32,6 +32,10 @@
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit user; };
             home-manager.users.${user} = import ./home.nix;
+            # First activation on a machine that already has its own
+            # ~/.zshrc, ~/.claude/settings.json, etc.: back up conflicting
+            # files instead of refusing or clobbering them.
+            home-manager.backupFileExtension = "backup";
           }
         ];
       };
